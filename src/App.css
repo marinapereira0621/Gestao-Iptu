@@ -1,0 +1,420 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fb;
+    color: #263449;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+.cabecalho {
+    height: 76px;
+    background: #ffffff;
+    border-bottom: 1px solid #e4eaf2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+}
+
+.logo-prefeitura {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1556a5;
+}
+
+.logo-prefeitura h2 {
+    font-size: 18px;
+}
+
+.logo-prefeitura span {
+    color: #7b8798;
+    font-size: 12px;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #526174;
+}
+
+.conteudo-principal {
+    display: flex;
+    min-height: calc(100vh - 76px);
+}
+
+.menu-lateral {
+    width: 245px;
+    background: #123d70;
+    padding: 28px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.menu-titulo {
+    color: #a9c5e6;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 0 12px 12px;
+}
+
+.menu-lateral a,
+.botao-sair {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    color: #e7f0fc;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.menu-lateral a:hover,
+.menu-lateral a.active {
+    background: #2462a5;
+    color: white;
+}
+
+.botao-sair {
+    margin-top: auto;
+}
+
+.botao-sair:hover {
+    background: #2462a5;
+}
+
+.conteudo {
+    flex: 1;
+    padding: 32px;
+    min-width: 0;
+}
+
+.titulo-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.titulo-pagina h1 {
+    color: #173f70;
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.titulo-pagina p {
+    color: #7c8999;
+    font-size: 14px;
+}
+
+.grade-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.indicador {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #e6ebf2;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: 0 3px 12px #1c3e6610;
+}
+
+.indicador-icone {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+}
+
+.azul {
+    background: #e4efff;
+    color: #2468bb;
+}
+
+.verde {
+    background: #e1f6eb;
+    color: #20965b;
+}
+
+.laranja {
+    background: #fff0df;
+    color: #d98425;
+}
+
+.indicador span {
+    color: #778497;
+    font-size: 13px;
+}
+
+.indicador h2 {
+    color: #203e61;
+    font-size: 22px;
+    margin-top: 6px;
+}
+
+.painel-informativo,
+.painel-formulario,
+.painel-tabela {
+    background: white;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #1c3e6609;
+}
+
+.painel-informativo h2,
+.painel-formulario h2,
+.painel-tabela h2 {
+    color: #173f70;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.painel-informativo p {
+    color: #748195;
+    line-height: 1.7;
+}
+
+.painel-formulario h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.campo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+    width: 100%;
+}
+
+.campo-texto label {
+    color: #40536b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo-texto input,
+.campo-texto select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce4ee;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: #ffffff;
+    color: #263449;
+}
+
+.campo-texto input:focus,
+.campo-texto select:focus {
+    border-color: #2672c6;
+    box-shadow: 0 0 0 3px #2672c620;
+}
+
+.botao {
+    background: #1d65ad;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.botao:hover {
+    background: #144c87;
+    transform: translateY(-1px);
+}
+
+.grade-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mensagem {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #2369a9;
+}
+
+.mensagem-erro {
+    color: #d33b3b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.previa-valor {
+    color: #176b45;
+    font-weight: 600;
+    margin: 5px 0 18px;
+}
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background: #f1f5fa;
+    color: #45617f;
+    font-size: 13px;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+    color: #526174;
+}
+
+.botao-excluir {
+    background: #fff0f0;
+    color: #c83c3c;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background: #ffdddd;
+}
+
+.pagina-login {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #123d70, #2675bd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.cartao-login {
+    width: 100%;
+    max-width: 420px;
+    padding: 38px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 15px 45px #09264b55;
+}
+
+.icone-login {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: #e8f1ff;
+    color: #1d65ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.cartao-login h1 {
+    color: #173f70;
+    text-align: center;
+    font-size: 23px;
+}
+
+.cartao-login > p {
+    color: #8390a1;
+    text-align: center;
+    font-size: 13px;
+    margin: 8px 0 28px;
+}
+
+.cartao-login .botao {
+    width: 100%;
+    margin-top: 5px;
+}
+
+@media (max-width: 900px) {
+    .grade-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-lateral {
+        width: 205px;
+    }
+}
+
+@media (max-width: 650px) {
+    .cabecalho {
+        padding: 0 15px;
+    }
+
+    .usuario span {
+        display: none;
+    }
+
+    .conteudo-principal {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .menu-lateral a,
+    .botao-sair {
+        padding: 10px;
+    }
+
+    .botao-sair {
+        margin-top: 0;
+    }
+
+    .conteudo {
+        padding: 20px 14px;
+    }
+
+    .grade-formulario {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .cartao-login {
+        padding: 25px;
+    }
+}
