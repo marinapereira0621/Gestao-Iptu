@@ -1,4 +1,3 @@
-
 function CampoTexto({
     label,
     tipo = 'text',
@@ -19,5 +18,4 @@ function CampoTexto({
         </div>
     )
 }
-
 export default CampoTexto

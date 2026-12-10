@@ -1,6 +1,4 @@
-
 import { Building2, Bell } from 'lucide-react'
-
 function Cabecalho() {
     return (
         <header className="cabecalho">
@@ -11,7 +9,6 @@ function Cabecalho() {
                     <span>Sistema de Gestão de IPTU</span>
                 </div>
             </div>
-
             <div className="usuario">
                 <Bell size={21} />
                 <span>Administrador</span>
@@ -19,5 +16,4 @@ function Cabecalho() {
         </header>
     )
 }
-
 export default Cabecalho

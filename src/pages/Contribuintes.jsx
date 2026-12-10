@@ -1,11 +1,9 @@
-
 import { useEffect, useState } from 'react'
 import PaginaLayout from '../component/PaginaLayout'
 import CampoTexto from '../component/CampoTexto'
 import Botao from '../component/Botao'
 import { supabase } from '../supabase'
 import { Users } from 'lucide-react'
-
 function Contribuintes() {
     const [nome, setNome] = useState('')
     const [cpf, setCpf] = useState('')
@@ -14,34 +12,27 @@ function Contribuintes() {
     const [endereco, setEndereco] = useState('')
     const [areaId, setAreaId] = useState('')
     const [metragem, setMetragem] = useState('')
-
     const [areas, setAreas] = useState([])
     const [contribuintes, setContribuintes] = useState([])
     const [mensagem, setMensagem] = useState('')
-
     useEffect(() => {
         buscarDados()
     }, [])
-
     async function buscarDados() {
         const { data: listaAreas } = await supabase
             .from('areas')
             .select('*')
             .order('nome')
-
         const { data: listaContribuintes } = await supabase
             .from('contribuintes')
             .select('*, areas(nome)')
             .order('nome')
-
         setAreas(listaAreas || [])
         setContribuintes(listaContribuintes || [])
     }
-
     async function salvarContribuinte(e) {
         e.preventDefault()
         setMensagem('')
-
         if (
             !nome || !cpf || !endereco ||
             !areaId || !metragem || Number(metragem) <= 0
@@ -49,18 +40,14 @@ function Contribuintes() {
             setMensagem('Preencha todos os campos obrigatórios.')
             return
         }
-
         const areaSelecionada = areas.find(
             area => String(area.id) === String(areaId)
         )
-
         if (!areaSelecionada) {
             setMensagem('Selecione uma área válida.')
             return
         }
-
         const valorIPTU = Number(metragem) * Number(areaSelecionada.valor_m2)
-
         const { error } = await supabase
             .from('contribuintes')
             .insert([{
@@ -73,7 +60,6 @@ function Contribuintes() {
                 metragem: Number(metragem),
                 valor_iptu: valorIPTU
             }])
-
         if (error) {
             setMensagem('Erro ao cadastrar: ' + error.message)
         } else {
@@ -88,19 +74,15 @@ function Contribuintes() {
             buscarDados()
         }
     }
-
     async function excluirContribuinte(id) {
         const confirmar = window.confirm(
             'Deseja realmente excluir este contribuinte?'
         )
-
         if (!confirmar) return
-
         const { error } = await supabase
             .from('contribuintes')
             .delete()
             .eq('id', id)
-
         if (error) {
             setMensagem('Erro ao excluir contribuinte.')
         } else {
@@ -108,7 +90,6 @@ function Contribuintes() {
             buscarDados()
         }
     }
-
     return (
         <PaginaLayout>
             <div className="titulo-pagina">
@@ -117,10 +98,8 @@ function Contribuintes() {
                     <p>Gerencie os cadastros de contribuintes do IPTU</p>
                 </div>
             </div>
-
             <form className="painel-formulario" onSubmit={salvarContribuinte}>
                 <h2><Users size={20} /> Novo contribuinte</h2>
-
                 <div className="grade-formulario">
                     <CampoTexto
                         label="Nome completo *"
@@ -128,14 +107,12 @@ function Contribuintes() {
                         onChange={e => setNome(e.target.value)}
                         placeholder="Nome do contribuinte"
                     />
-
                     <CampoTexto
                         label="CPF *"
                         value={cpf}
                         onChange={e => setCpf(e.target.value)}
                         placeholder="000.000.000-00"
                     />
-
                     <CampoTexto
                         label="E-mail"
                         tipo="email"
@@ -143,7 +120,6 @@ function Contribuintes() {
                         onChange={e => setEmail(e.target.value)}
                         placeholder="email@exemplo.com"
                     />
-
                     <CampoTexto
                         label="Telefone"
                         value={telefone}
@@ -151,14 +127,12 @@ function Contribuintes() {
                         placeholder="(00) 00000-0000"
                     />
                 </div>
-
                 <CampoTexto
                     label="Endereço do imóvel *"
                     value={endereco}
                     onChange={e => setEndereco(e.target.value)}
                     placeholder="Rua, número e bairro"
                 />
-
                 <div className="grade-formulario">
                     <div className="campo-texto">
                         <label>Área de contribuição *</label>
@@ -174,7 +148,6 @@ function Contribuintes() {
                             ))}
                         </select>
                     </div>
-
                     <CampoTexto
                         label="Metragem do imóvel (m²) *"
                         tipo="number"
@@ -183,7 +156,6 @@ function Contribuintes() {
                         placeholder="Ex.: 100"
                     />
                 </div>
-
                 {areaId && metragem && Number(metragem) > 0 && (
                     <p className="previa-valor">
                         Valor estimado do IPTU: {
@@ -199,15 +171,11 @@ function Contribuintes() {
                         }
                     </p>
                 )}
-
                 <Botao tipo="submit">Cadastrar contribuinte</Botao>
-
                 {mensagem && <p className="mensagem">{mensagem}</p>}
             </form>
-
             <div className="painel-tabela">
                 <h2>Contribuintes cadastrados</h2>
-
                 <div className="tabela-responsiva">
                     <table>
                         <thead>
@@ -219,7 +187,6 @@ function Contribuintes() {
                                 <th>Ações</th>
                             </tr>
                         </thead>
-
                         <tbody>
                             {contribuintes.map(item => (
                                 <tr key={item.id}>
@@ -242,7 +209,6 @@ function Contribuintes() {
                                     </td>
                                 </tr>
                             ))}
-
                             {contribuintes.length === 0 && (
                                 <tr>
                                     <td colSpan="5">
@@ -257,5 +223,4 @@ function Contribuintes() {
         </PaginaLayout>
     )
 }
-
 export default Contribuintes
