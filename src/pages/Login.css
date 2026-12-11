@@ -1,17 +1,14 @@
-
 .pagina-login {
     min-height: 100vh;
     display: flex;
     background: #f1f5f9;
 }
-
 .login-imagem {
     width: 50%;
     min-height: 100vh;
     position: relative;
     overflow: hidden;
 }
-
 .login-imagem img {
     width: 100%;
     height: 100%;
@@ -19,7 +16,6 @@
     position: absolute;
     inset: 0;
 }
-
 .login-imagem::after {
     content: '';
     position: absolute;
@@ -29,7 +25,6 @@
         rgba(15, 35, 60, 0.75)
     );
 }
-
 .login-texto-imagem {
     position: absolute;
     z-index: 1;
@@ -38,19 +33,16 @@
     right: 40px;
     color: white;
 }
-
 .login-texto-imagem h1 {
     font-size: 36px;
     margin: 20px 0 12px;
     color: white;
 }
-
 .login-texto-imagem p {
     font-size: 16px;
     line-height: 1.7;
     color: white;
 }
-
 .login-area-formulario {
     width: 50%;
     min-height: 100vh;
@@ -59,7 +51,6 @@
     justify-content: center;
     padding: 35px;
 }
-
 .cartao-login {
     width: 100%;
     max-width: 420px;
@@ -68,17 +59,14 @@
     border-radius: 18px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
 }
-
 .cartao-login h1 {
     color: #1e3a5f;
     margin: 20px 0 8px;
 }
-
 .cartao-login > p {
     color: #64748b;
     margin-bottom: 30px;
 }
-
 .icone-login {
     color: #2563a6;
     background: #e8f1fb;
@@ -89,7 +77,6 @@
     align-items: center;
     justify-content: center;
 }
-
 .login-rodape {
     display: block;
     text-align: center;
@@ -97,31 +84,25 @@
     font-size: 12px;
     margin-top: 25px;
 }
-
 .mensagem-erro {
     color: #dc2626;
     margin: 12px 0;
 }
-
 @media (max-width: 750px) {
     .pagina-login {
         flex-direction: column;
     }
-
     .login-imagem {
         width: 100%;
         min-height: 280px;
     }
-
     .login-texto-imagem {
         bottom: 25px;
         left: 25px;
     }
-
     .login-texto-imagem h1 {
         font-size: 26px;
     }
-
     .login-area-formulario {
         width: 100%;
         padding: 25px;
